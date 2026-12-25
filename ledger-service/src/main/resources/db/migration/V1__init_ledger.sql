@@ -3,6 +3,7 @@ CREATE TABLE wallets (
     owner_id          VARCHAR(100) NOT NULL,
     currency          VARCHAR(3) NOT NULL,
     balance           NUMERIC(19,4) NOT NULL DEFAULT 0.0000 CHECK (balance >= 0),
+
     created_at        TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
     updated_at        TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
     CONSTRAINT uq_owner_currency UNIQUE (owner_id, currency)
