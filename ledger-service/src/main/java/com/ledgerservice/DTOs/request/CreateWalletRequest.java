@@ -1,4 +1,4 @@
-package com.ledgerservice.DTOs;
+package com.ledgerservice.DTOs.request;
 
 import java.math.BigDecimal;
 

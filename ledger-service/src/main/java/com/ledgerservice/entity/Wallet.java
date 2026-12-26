@@ -36,19 +36,21 @@ public class Wallet {
     private Instant updatedAt;
 
 
-    public Wallet(String ownerId, String currency, BigDecimal initialBalance) {
+    public Wallet(UUID id, String ownerId, String currency, BigDecimal initialBalance) {
         if (initialBalance == null || initialBalance.signum() < 0) {
             throw new IllegalArgumentException(
                     "Initial balance must be zero or positive"
             );
         }
-
+        this.id = id;
         this.ownerId = ownerId;
         this.currency = currency.toUpperCase(Locale.ROOT);
         this.balance = initialBalance;
         this.createdAt = Instant.now();
         this.updatedAt = this.createdAt;
     }
+
+
 
     public void debit(BigDecimal amount) {
         validateAmount(amount);
