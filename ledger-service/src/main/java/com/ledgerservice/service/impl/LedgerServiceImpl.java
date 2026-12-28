@@ -31,12 +31,9 @@ public class LedgerServiceImpl implements LedgerService {
 
         BigDecimal initial = request.initialBalance() != null ? request.initialBalance() : BigDecimal.ZERO;
 
-        Wallet wallet = new Wallet(
-                UUID.randomUUID(),
-                request.ownerId(),
-                request.currency(),
-                initial);
+        Wallet wallet = new Wallet(null, request.ownerId(), request.currency(), initial);
         return walletRepository.save(wallet);
+
     }
 
     @Override

@@ -48,7 +48,7 @@ public class LedgerController {
         return ResponseEntity.ok(response);
     }
 
-    @PostMapping("/transfer")
+    @PostMapping("/transfers")
     public ResponseEntity<ApiResponse<TransferResponse>> transfer(
             @RequestHeader("Idempotency-Key") String idempotencyKey,
             @RequestBody TransferRequest request
